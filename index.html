@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Баба Яга: Волшебный Суп</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" width="1920" height="1080"></canvas>
+      <!-- START SCREEN -->
+      <div id="startScreen" class="start-screen">
+        <div class="start-screen__bg"></div>
+
+        <div class="start-screen__content">
+          <!-- Текстовый блок (текст впишешь сам) -->
+          <div class="text-panel-container">
+            <img src="assets/text-panel2.png" class="start-screen__text" />
+            <h3 class="start-screen__text-content">
+              Баба Яга ставит котёл на огонь… Пора нарезать ингредиенты!
+            </h3>
+            <span class="start-screen__text-content-hint"
+              >Свайпай по экрану, чтобы нарезать овощи. Не режь поганки!</span
+            >
+          </div>
+
+          <!-- Кнопка-изображение (картинку кнопки вставишь сам) -->
+          <button
+            id="startBtn"
+            class="start-screen__button"
+            aria-label="Начать игру"
+          ></button>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="hud__left">
+          <div class="badge">
+            <img src="assets/back.png" class="badge_img" />
+            <span>Очки</span>
+            <b id="score">0</b>
+          </div>
+          <div class="badge">
+            <img src="assets/back.png" class="badge_img" />
+            <span>Комбо</span>
+            <b id="combo">x1</b>
+          </div>
+        </div>
+
+        <div class="hud__center">
+          <div class="title">
+            <div class="title__line">Баба Яга варит</div>
+            <div class="title__big">ВОЛШЕБНЫЙ СУП</div>
+          </div>
+        </div>
+
+        <div class="hud__right">
+          <div class="badge">
+            <img src="assets/back.png" class="badge_img" />
+            <span>Жизни</span>
+            <b id="lives">3</b>
+          </div>
+          <img src="assets/pause.png" id="pauseBtn" class="btn" />
+        </div>
+      </div>
+
+      <div id="overlay" class="overlay hidden">
+        <div class="panel">
+          <img src="assets/text-panel2.png" class="panel__img" />
+          <h1 id="overlayTitle">Пауза</h1>
+          <p id="overlayText">
+            Проведи пальцем (или мышью), чтобы резать ингредиенты. Не режь
+            поганки — котёл обидится.
+          </p>
+
+          <div class="hint"></div>
+        </div>
+        <div class="panel__row">
+          <img src="assets/resume.png" class="resumeBtn__img" id="resumeBtn" />
+          <img
+            src="assets/restart.png"
+            class="restartBtn__img"
+            id="restartBtn"
+          />
+          <!-- <button id="resumeBtn" class="btn btn--primary">Продолжить</button> -->
+          <!-- <button id="restartBtn" class="btn">Заново</button> -->
+        </div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
